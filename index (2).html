@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10th Science Book-Back Guide | S. Nagoor Gani</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Tamil', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter & Noto Sans Tamil for crisp bilingual rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Smooth transitions and custom scrollbar */
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        
+        /* Watermark strictly for Print / PDF output */
+        .print-watermark {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only-answer {
+                display: block !important;
+                opacity: 1 !important;
+                max-height: none !important;
+            }
+            .question-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                margin-bottom: 1rem !important;
+            }
+            .print-watermark {
+                display: flex !important;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                justify-content: center;
+                align-items: center;
+                pointer-events: none;
+                z-index: 9999;
+                font-size: 8rem;
+                font-weight: 800;
+                letter-spacing: 0.2em;
+                color: rgba(15, 23, 42, 0.06) !important;
+                transform: rotate(-35deg);
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Subtle Print Watermark -->
+    <div class="print-watermark">SNGANI</div>
+
+    <!-- Header Section -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <!-- Branding & Title -->
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 mb-1">
+                        CREATED BY S.NAGOOR GANI
+                    </span>
+                    <h1 class="text-lg sm:text-2xl font-extrabold leading-tight bg-gradient-to-r from-indigo-600 to-teal-500 dark:from-indigo-400 dark:to-teal-300 bg-clip-text text-transparent">
+                        10th Science Book-Back Guide (Tamil & English Medium)
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+                        TN Samacheer Kalvi — Physics, Chemistry & Biology
+                    </p>
+                </div>
+
+                <!-- Header Controls: Language Toggle, Theme Toggle, Print -->
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <!-- Language Toggle -->
+                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Language toggle">
+                        <button onclick="setLanguage('both')" id="lang-both" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all">Both</button>
+                        <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all">English</button>
+                        <button onclick="setLanguage('ta')" id="lang-ta" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all">தமிழ்</button>
+                    </div>
+
+                    <!-- Print / PDF Button -->
+                    <button onclick="window.print()" title="Print / Save as PDF" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5 text-xs font-semibold px-3">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span class="hidden md:inline">PDF</span>
+                    </button>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button onclick="toggleTheme()" id="themeToggle" title="Toggle Dark/Light Mode" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                        <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mode Selector Tabs -->
+            <div class="flex gap-2 mt-4 overflow-x-auto pb-1 no-print">
+                <button onclick="setMode('study')" id="tab-study" class="mode-tab whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+                    📖 Study Guide (Q&A)
+                </button>
+                <button onclick="setMode('quiz')" id="tab-quiz" class="mode-tab whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+                    🎯 Interactive Quiz
+                </button>
+                <button onclick="setMode('search')" id="tab-search" class="mode-tab whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+                    🔍 Search
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-grow">
+
+        <!-- Subject, Unit & Bookmark Filters -->
+        <section id="filterSection" class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 mb-6 no-print">
+            <!-- Subject Pills -->
+            <div class="flex flex-wrap gap-2 mb-4">
+                <button onclick="setSubject('all')" id="subj-all" class="subj-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">All</button>
+                <button onclick="setSubject('physics')" id="subj-physics" class="subj-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">Physics (Units 1–6)</button>
+                <button onclick="setSubject('chemistry')" id="subj-chemistry" class="subj-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">Chemistry (Units 7–11)</button>
+                <button onclick="setSubject('biology')" id="subj-biology" class="subj-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">Biology (Units 12–23)</button>
+                <button onclick="toggleBookmarkFilter()" id="bookmarkFilterBtn" class="ml-auto px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-all flex items-center gap-1.5">
+                    <span>★</span> Saved (<span id="bookmarkCount">0</span>)
+                </button>
+            </div>
+
+            <!-- Unit Dropdown & Study Actions -->
+            <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                <div class="flex-1">
+                    <label for="unitSelect" class="sr-only">Select Unit</label>
+                    <select id="unitSelect" onchange="setUnit(this.value)" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">All 23 Units / அனைத்து 23 அலகுகளும்</option>
+                    </select>
+                </div>
+
+                <!-- Study Guide Extra Controls -->
+                <div id="studyControls" class="flex flex-wrap gap-2 items-center">
+                    <select id="typeSelect" onchange="setType(this.value)" class="rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">All Types</option>
+                        <option value="mcq">MCQ (Choose Best)</option>
+                        <option value="fill">Fill in the Blanks</option>
+                        <option value="tf">True or False</option>
+                        <option value="short">Short / 2-Mark Q&A</option>
+                    </select>
+
+                    <button onclick="toggleAllAnswers()" id="showAllBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-sm">
+                        Show All Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Input View (Visible only in Search mode) -->
+        <section id="searchSection" class="hidden mb-6 no-print">
+            <div class="relative">
+                <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input type="text" id="searchInput" oninput="renderContent()" placeholder="Search questions in English or Tamil (e.g., Newton, ஆற்றல், pH, DNA)..." class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base">
+            </div>
+        </section>
+
+        <!-- Dynamic Content Container (Study Guide & Search Results) -->
+        <div id="studyContainer" class="space-y-4"></div>
+
+        <!-- Interactive Quiz Container -->
+        <div id="quizContainer" class="hidden"></div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 no-print">
+        <p class="font-semibold text-slate-700 dark:text-slate-300">CREATED BY S.NAGOOR GANI</p>
+        <p class="mt-1">10th Standard Science Book-Back Guide • Tamil Nadu Samacheer Kalvi</p>
+    </footer>
+
+    <!-- Application Script & Data -->
+    <script>
+        /* =====================================================================
+           1. COMPLETE 23 UNITS METADATA (TN Samacheer Kalvi 10th Science)
+        ===================================================================== */
+        const unitsList = [
+            // Physics (1–6)
+            { id: 1, subject: 'physics', en: 'Laws of Motion', ta: 'இயக்க விதிகள்' },
+            { id: 2, subject: 'physics', en: 'Optics', ta: 'ஒளியியல்' },
+            { id: 3, subject: 'physics', en: 'Thermal Physics', ta: 'வெப்ப இயற்பியல்' },
+            { id: 4, subject: 'physics', en: 'Electricity', ta: 'மின்னோட்டவியல்' },
+            { id: 5, subject: 'physics', en: 'Acoustics', ta: 'ஒலியியல்' },
+            { id: 6, subject: 'physics', en: 'Nuclear Physics', ta: 'அணுக்கரு இயற்பியல்' },
+            // Chemistry (7–11)
+            { id: 7, subject: 'chemistry', en: 'Atoms and Molecules', ta: 'அணுக்களும் மூலக்கூறுகளும்' },
+            { id: 8, subject: 'chemistry', en: 'Periodic Classification of Elements', ta: 'தனிமங்களின் ஆவர்த்தன வகைப்பாடு' },
+            { id: 9, subject: 'chemistry', en: 'Solutions', ta: 'கரைசல்கள்' },
+            { id: 10, subject: 'chemistry', en: 'Types of Chemical Reactions', ta: 'வேதிவினைகளின் வகைகள்' },
+            { id: 11, subject: 'chemistry', en: 'Carbon and its Compounds', ta: 'கார்பனும் அதன் சேர்மங்களும்' },
+            // Biology (12–23)
+            { id: 12, subject: 'biology', en: 'Plant Anatomy and Plant Physiology', ta: 'தாவர உள்ளமைப்பியல் மற்றும் தாவர செயலியல்' },
+            { id: 13, subject: 'biology', en: 'Structural Organisation of Animals', ta: 'உயிரினங்களின் அமைப்பு நிலைகள்' },
+            { id: 14, subject: 'biology', en: 'Transportation in Plants and Circulation in Animals', ta: 'தாவரங்களின் கடத்துதல் மற்றும் விலங்குகளின் சுற்றோட்டம்' },
+            { id: 15, subject: 'biology', en: 'Nervous System', ta: 'நரம்பு மண்டலம்' },
+            { id: 16, subject: 'biology', en: 'Plant and Animal Hormones', ta: 'தாவர மற்றும் விலங்கு ஹார்மோன்கள்' },
+            { id: 17, subject: 'biology', en: 'Reproduction in Plants and Animals', ta: 'தாவரங்கள் மற்றும் விலங்குகளில் இனப்பெருக்கம்' },
+            { id: 18, subject: 'biology', en: 'Genetics', ta: 'மரபியல்' },
+            { id: 19, subject: 'biology', en: 'Origin and Evolution of Life', ta: 'உயிரின் தோற்றமும் பரிணாமமும்' },
+            { id: 20, subject: 'biology', en: 'Breeding and Biotechnology', ta: 'இனக்கலப்பு மற்றும் உயிரித்தொழில்நுட்பவியல்' },
+            { id: 21, subject: 'biology', en: 'Health and Diseases', ta: 'உடல் நலம் மற்றும் நோய்கள்' },
+            { id: 22, subject: 'biology', en: 'Environmental Management', ta: 'சுற்றுச்சூழல் மேலாண்மை' },
+            { id: 23, subject: 'biology', en: 'Visual Communication', ta: 'காட்சித் தொடர்பு' }
+        ];
+
+        /* =====================================================================
+           2. BILINGUAL SCIENCE DATA ARRAY (Easy to expand!)
+           Types: 'mcq' | 'fill' | 'tf' | 'short'
+        ===================================================================== */
+        const scienceData = [
+            // --- PHYSICS ---
+            {
+                id: 'p1-1', unit: 1, subject: 'physics', type: 'mcq',
+                q_en: 'Inertia of a body depends on _______.',
+                q_ta: 'கீழ்க்கண்டவற்றுள் நிலைமம் எதனைச் சார்ந்தது?',
+                options: [
+                    { en: 'Weight of the object', ta: 'பொருளின் எடை' },
+                    { en: 'Acceleration due to gravity', ta: 'புவிஈர்ப்பு முடுக்கம்' },
+                    { en: 'Mass of the object', ta: 'பொருளின் நிறை' },
+                    { en: 'Both a & b', ta: 'அ மற்றும் ஆ' }
+                ],
+                ansIndex: 2,
+                ans_en: 'Mass of the object',
+                ans_ta: 'பொருளின் நிறை'
+            },
+            {
+                id: 'p1-2', unit: 1, subject: 'physics', type: 'fill',
+                q_en: 'To produce a displacement _______ is required.',
+                q_ta: 'இடப்பெயர்ச்சி நிகழ _______ தேவை.',
+                ans_en: 'Force (Unbalanced force)',
+                ans_ta: 'விசை (சமன் செய்யப்படாத விசை)'
+            },
+            {
+                id: 'p1-3', unit: 1, subject: 'physics', type: 'tf',
+                q_en: 'Linear momentum is a scalar quantity.',
+                q_ta: 'நேர்க்கோட்டு உந்தம் என்பது ஒரு ஸ்கேலார் அளவு ஆகும்.',
+                ans_en: 'False. Linear momentum is a vector quantity.',
+                ans_ta: 'தவறு. நேர்க்கோட்டு உந்தம் என்பது ஒரு வெக்டர் அளவு ஆகும்.'
+            },
+            {
+                id: 'p1-4', unit: 1, subject: 'physics', type: 'short',
+                q_en: 'State Newton’s second law of motion.',
+                q_ta: 'நியூட்டனின் இரண்டாம் விதியை கூறுக.',
+                ans_en: 'The force acting on a body is directly proportional to the rate of change of linear momentum of the body, and the change takes place in the direction of the force. (F = ma)',
+                ans_ta: 'பொருள் ஒன்றின் மீது செயல்படும் விசையானது அப்பொருளின் உந்த மாறுபாட்டு வீதத்திற்கு நேர்தகவில் அமையும். மேலும் இந்த உந்த மாறுபாடு விசையின் திசையிலேயே அமையும். (F = ma)'
+            },
+            {
+                id: 'p2-1', unit: 2, subject: 'physics', type: 'mcq',
+                q_en: 'The refractive index of four substances A, B, C and D are 1.31, 1.43, 1.33, 2.4 respectively. The speed of light is maximum in:',
+                q_ta: 'A, B, C, D என்ற நான்கு பொருள்களின் ஒளி விலகல் எண்கள் முறையே 1.31, 1.43, 1.33, 2.4 எனில், இவற்றில் ஒளியின் திசைவேகம் பெருமமாக உள்ள பொருள்:',
+                options: [
+                    { en: 'A (1.31)', ta: 'A (1.31)' },
+                    { en: 'B (1.43)', ta: 'B (1.43)' },
+                    { en: 'C (1.33)', ta: 'C (1.33)' },
+                    { en: 'D (2.4)', ta: 'D (2.4)' }
+                ],
+                ansIndex: 0,
+                ans_en: 'A (Lower refractive index means higher speed of light)',
+                ans_ta: 'A (குறைந்த ஒளிவிலகல் எண் கொண்ட பொருளில் ஒளியின் திசைவேகம் அதிகம்)'
+            },
+            {
+                id: 'p2-2', unit: 2, subject: 'physics', type: 'short',
+                q_en: 'State Snell’s law of refraction.',
+                q_ta: 'ஸ்நெல் ஒளிவிலகல் விதியை கூறுக.',
+                ans_en: 'The ratio of the sine of the angle of incidence and sine of the angle of refraction is equal to the ratio of refractive indices of the two media. (sin i / sin r = μ₂ / μ₁)',
+                ans_ta: 'படுகோணத்தின் சைன் மதிப்பிற்கும், விலகுகோணத்தின் சைன் மதிப்பிற்கும் இடையே உள்ள தகவு, அவ்விரு ஊடகங்களின் ஒளிவிலகல் எண்களின் தகவிற்கு சமம். (sin i / sin r = μ₂ / μ₁)'
+            },
+            {
+                id: 'p3-1', unit: 3, subject: 'physics', type: 'mcq',
+                q_en: 'The value of universal gas constant (R) is:',
+                q_ta: 'பொது வாயு மாறிலியின் (R) மதிப்பு:',
+                options: [
+                    { en: '3.81 J mol⁻¹ K⁻¹', ta: '3.81 J mol⁻¹ K⁻¹' },
+                    { en: '8.03 J mol⁻¹ K⁻¹', ta: '8.03 J mol⁻¹ K⁻¹' },
+                    { en: '1.38 J mol⁻¹ K⁻¹', ta: '1.38 J mol⁻¹ K⁻¹' },
+                    { en: '8.31 J mol⁻¹ K⁻¹', ta: '8.31 J mol⁻¹ K⁻¹' }
+                ],
+                ansIndex: 3,
+                ans_en: '8.31 J mol⁻¹ K⁻¹',
+                ans_ta: '8.31 J mol⁻¹ K⁻¹'
+            },
+            {
+                id: 'p4-1', unit: 4, subject: 'physics', type: 'mcq',
+                q_en: 'SI unit of resistance is:',
+                q_ta: 'மின்தடையின் SI அலகு:',
+                options: [
+                    { en: 'Mho', ta: 'மோ' },
+                    { en: 'Joule', ta: 'ஜூல்' },
+                    { en: 'Ohm (Ω)', ta: 'ஓம் (Ω)' },
+                    { en: 'Ohm meter', ta: 'ஓம் மீட்டர்' }
+                ],
+                ansIndex: 2,
+                ans_en: 'Ohm (Ω)',
+                ans_ta: 'ஓம் (Ω)'
+            },
+            {
+                id: 'p5-1', unit: 5, subject: 'physics', type: 'mcq',
+                q_en: 'When a sound wave travels through air, the air particles:',
+                q_ta: 'ஒலி அலைகள் காற்றில் பரவும்போது அதன் துகள்கள்:',
+                options: [
+                    { en: 'Vibrate along the direction of the wave motion', ta: 'அலையின் திசையில் அதிர்வுறும்' },
+                    { en: 'Vibrate but not in any fixed direction', ta: 'அதிர்வுறும், ஆனால் குறிப்பிட்ட திசை இல்லை' },
+                    { en: 'Vibrate perpendicular to the direction of the wave motion', ta: 'அலையின் திசைக்கு செங்குத்தாக அதிர்வுறும்' },
+                    { en: 'Do not vibrate', ta: 'அதிர்வுறுவதில்லை' }
+                ],
+                ansIndex: 0,
+                ans_en: 'Vibrate along the direction of the wave motion',
+                ans_ta: 'அலையின் திசையில் அதிர்வுறும்'
+            },
+            {
+                id: 'p6-1', unit: 6, subject: 'physics', type: 'mcq',
+                q_en: 'Which of the following is used as a moderator in a nuclear reactor?',
+                q_ta: 'அணுக்கரு உலையில் தணிப்பானாகப் பயன்படுவது எது?',
+                options: [
+                    { en: 'Heavy water & Graphite', ta: 'கனநீர் மற்றும் கிராபைட்' },
+                    { en: 'Cadmium', ta: 'காட்மியம்' },
+                    { en: 'Boron', ta: 'போரான்' },
+                    { en: 'Lead', ta: 'காரீயம்' }
+                ],
+                ansIndex: 0,
+                ans_en: 'Heavy water & Graphite',
+                ans_ta: 'கனநீர் மற்றும் கிராபைட்'
+            },
+
+            // --- CHEMISTRY ---
+            {
+                id: 'c7-1', unit: 7, subject: 'chemistry', type: 'mcq',
+                q_en: 'Which of the following is a triatomic molecule?',
+                q_ta: 'கீழ்க்கண்டவற்றுள் எது மூவணு மூலக்கூறு?',
+                options: [
+                    { en: 'Glucose', ta: 'குளுக்கோஸ்' },
+                    { en: 'Helium', ta: 'ஹீலியம்' },
+                    { en: 'Carbon dioxide', ta: 'கார்பன் டைஆக்சைடு' },
+                    { en: 'Hydrogen', ta: 'ஹைட்ரஜன்' }
+                ],
+                ansIndex: 2,
+                ans_en: 'Carbon dioxide (CO₂)',
+                ans_ta: 'கார்பன் டைஆக்சைடு (CO₂)'
+            },
+            {
+                id: 'c7-2', unit: 7, subject: 'chemistry', type: 'short',
+                q_en: 'Define Relative Atomic Mass.',
+                q_ta: 'ஒப்பு அணு நிறை — வரையறு.',
+                ans_en: 'Relative atomic mass of an element is the ratio between the average mass of its isotopes to 1/12th part of the mass of a carbon-12 atom.',
+                ans_ta: 'ஒரு தனிமத்தின் ஒப்பு அணு நிறை என்பது அத்தனிமத்தின் ஐசோடோப்புகளின் சராசரி அணு நிறைக்கும், ஒரு கார்பன்-12 அணுவின் நிறையில் 1/12 பங்கின் நிறைக்கும் உள்ள விகிதமாகும்.'
+            },
+            {
+                id: 'c8-1', unit: 8, subject: 'chemistry', type: 'mcq',
+                q_en: 'The number of periods and groups in the modern periodic table are:',
+                q_ta: 'நவீன ஆவர்த்தன அட்டவணையில் உள்ள தொடர்கள் மற்றும் தொகுதிகளின் எண்ணிக்கை:',
+                options: [
+                    { en: '6, 16', ta: '6, 16' },
+                    { en: '7, 17', ta: '7, 17' },
+                    { en: '8, 18', ta: '8, 18' },
+                    { en: '7, 18', ta: '7, 18' }
+                ],
+                ansIndex: 3,
+                ans_en: '7 periods and 18 groups',
+                ans_ta: '7 தொடர்கள் மற்றும் 18 தொகுதிகள்'
+            },
+            {
+                id: 'c9-1', unit: 9, subject: 'chemistry', type: 'fill',
+                q_en: 'The component present in lesser amount, in a solution is called _______.',
+                q_ta: 'ஒரு கரைசலில் குறைந்த அளவு உள்ள பகுதிப் பொருள் _______ எனப்படும்.',
+                ans_en: 'Solute',
+                ans_ta: 'கரைபொருள்'
+            },
+            {
+                id: 'c10-1', unit: 10, subject: 'chemistry', type: 'mcq',
+                q_en: 'The pH of a solution is 3. Its [OH⁻] concentration is:',
+                q_ta: 'ஒரு கரைசலின் pH மதிப்பு 3 எனில், அதன் [OH⁻] அயனிச் செறிவு:',
+                options: [
+                    { en: '1 × 10⁻³ M', ta: '1 × 10⁻³ M' },
+                    { en: '3 M', ta: '3 M' },
+                    { en: '1 × 10⁻¹¹ M', ta: '1 × 10⁻¹¹ M' },
+                    { en: '11 M', ta: '11 M' }
+                ],
+                ansIndex: 2,
+                ans_en: '1 × 10⁻¹¹ M (Since pH + pOH = 14 → pOH = 11)',
+                ans_ta: '1 × 10⁻¹¹ M (pH + pOH = 14 → pOH = 11)'
+            },
+            {
+                id: 'c11-1', unit: 11, subject: 'chemistry', type: 'mcq',
+                q_en: 'The molecular formula of an open chain organic compound is C₃H₆. The class of the compound is:',
+                q_ta: 'ஒரு திறந்த சங்கிலித் தொடர் கரிமச் சேர்மத்தின் மூலக்கூறு வாய்ப்பாடு C₃H₆. அந்தச் சேர்மத்தின் வகை:',
+                options: [
+                    { en: 'Alkane', ta: 'அல்கேன்' },
+                    { en: 'Alkene', ta: 'அல்கீன்' },
+                    { en: 'Alkyne', ta: 'அல்கைன்' },
+                    { en: 'Alcohol', ta: 'ஆல்கஹால்' }
+                ],
+                ansIndex: 1,
+                ans_en: 'Alkene (General formula CₙH₂ₙ)',
+                ans_ta: 'அல்கீன் (பொது வாய்ப்பாடு CₙH₂ₙ)'
+            },
+
+            // --- BIOLOGY ---
+            {
+                id: 'b12-1', unit: 12, subject: 'biology', type: 'mcq',
+                q_en: 'Which is formed during anaerobic respiration?',
+                q_ta: 'காற்றில்லா சுவாசத்தின் மூலம் உருவாவது:',
+                options: [
+                    { en: 'Carbohydrate', ta: 'கார்போஹைட்ரேட்' },
+                    { en: 'Ethyl alcohol', ta: 'எத்தில் ஆல்கஹால்' },
+                    { en: 'Acetyl CoA', ta: 'அசிட்டைல் CoA' },
+                    { en: 'Pyruvate', ta: 'பைருவேட்' }
+                ],
+                ansIndex: 1,
+                ans_en: 'Ethyl alcohol',
+                ans_ta: 'எத்தில் ஆல்கஹால்'
+            },
+            {
+                id: 'b13-1', unit: 13, subject: 'biology', type: 'fill',
+                q_en: 'The scientific name of Indian cattle leech is _______.',
+                q_ta: 'இந்திய கால்நடை அட்டையின் அறிவியல் பெயர் _______.',
+                ans_en: 'Hirudinaria granulosa',
+                ans_ta: 'ஹிருடினேரியா கிரானுலோசா'
+            },
+            {
+                id: 'b14-1', unit: 14, subject: 'biology', type: 'mcq',
+                q_en: 'Active transport involves:',
+                q_ta: 'செயல்மிகு கடத்துதலில் (Active transport) ஈடுபடுவது:',
+                options: [
+                    { en: 'Movement of molecules from lower to higher concentration', ta: 'மூலக்கூறுகள் குறைந்த செறிவிலிருந்து அதிக செறிவிற்கு நகர்தல்' },
+                    { en: 'Expenditure of energy (ATP)', ta: 'ஆற்றல் (ATP) செலவிடப்படுதல்' },
+                    { en: 'It is an uphill task', ta: 'இது ஒரு மேல்நோக்கிய செயல்' },
+                    { en: 'All of the above', ta: 'மேற்கண்ட அனைத்தும்' }
+                ],
+                ansIndex: 3,
+                ans_en: 'All of the above',
+                ans_ta: 'மேற்கண்ட அனைத்தும்'
+            },
+            {
+                id: 'b15-1', unit: 15, subject: 'biology', type: 'tf',
+                q_en: 'Afferent neurons carry impulses from the brain to the muscles.',
+                q_ta: 'உள்நோக்கு நியூரான்கள் மூளையிலிருந்து தசைகளுக்கு நரம்புத் தூண்டல்களை எடுத்துச் செல்கின்றன.',
+                ans_en: 'False. Afferent (sensory) neurons carry impulses from sense organs to the central nervous system.',
+                ans_ta: 'தவறு. உள்நோக்கு (உணர்ச்சி) நியூரான்கள் உணர் உறுப்புகளிலிருந்து மைய நரம்பு மண்டலத்திற்குத் தூண்டல்களை எடுத்துச் செல்கின்றன.'
+            },
+            {
+                id: 'b16-1', unit: 16, subject: 'biology', type: 'mcq',
+                q_en: 'Which hormone is known as the "Stress hormone" in plants?',
+                q_ta: 'தாவரங்களில் "இறுக்கநிலை ஹார்மோன்" என்று அழைக்கப்படுவது எது?',
+                options: [
+                    { en: 'Auxin', ta: 'ஆக்சின்' },
+                    { en: 'Gibberellin', ta: 'ஜிப்ரல்லின்' },
+                    { en: 'Abscisic acid (ABA)', ta: 'அப்சிசிக் அமிலம் (ABA)' },
+                    { en: 'Cytokinin', ta: 'சைட்டோகைனின்' }
+                ],
+                ansIndex: 2,
+                ans_en: 'Abscisic acid (ABA)',
+                ans_ta: 'அப்சிசிக் அமிலம் (ABA)'
+            },
+            {
+                id: 'b17-1', unit: 17, subject: 'biology', type: 'mcq',
+                q_en: 'The essential parts of a flower are:',
+                q_ta: 'மலரின் இன்றியமையாத பாகங்கள்:',
+                options: [
+                    { en: 'Calyx and Corolla', ta: 'புல்லிவட்டம் மற்றும் அல்லிவட்டம்' },
+                    { en: 'Androecium and Gynoecium', ta: 'மகரந்தத்தாள் வட்டம் மற்றும் சூலக வட்டம்' },
+                    { en: 'Calyx and Androecium', ta: 'புல்லிவட்டம் மற்றும் மகரந்தத்தாள் வட்டம்' },
+                    { en: 'Corolla and Gynoecium', ta: 'அல்லிவட்டம் மற்றும் சூலக வட்டம்' }
+                ],
+                ansIndex: 1,
+                ans_en: 'Androecium and Gynoecium',
+                ans_ta: 'மகரந்தத்தாள் வட்டம் மற்றும் சூலக வட்டம்'
+            },
+            {
+                id: 'b18-1', unit: 18, subject: 'biology', type: 'short',
+                q_en: 'What is the phenotypic ratio of a monohybrid cross in the F₂ generation?',
+                q_ta: 'மெண்டலின் ஒரு பண்புக் கலப்பின் F₂ தலைமுறைப் புறத்தோற்ற விகிதம் யாது?',
+                ans_en: '3 : 1 (3 Tall : 1 Dwarf). The genotypic ratio is 1 : 2 : 1.',
+                ans_ta: '3 : 1 (3 நெட்டை : 1 குட்டை). மரபணு விகிதம் 1 : 2 : 1 ஆகும்.'
+            },
+            {
+                id: 'b19-1', unit: 19, subject: 'biology', type: 'fill',
+                q_en: 'The book "Origin of Species" was written by _______.',
+                q_ta: '"சிற்றினங்களின் தோற்றம்" என்ற நூலை எழுதியவர் _______.',
+                ans_en: 'Charles Darwin',
+                ans_ta: 'சார்லஸ் டார்வின்'
+            },
+            {
+                id: 'b20-1', unit: 20, subject: 'biology', type: 'mcq',
+                q_en: 'DNA fingerprinting technique was developed by:',
+                q_ta: 'டி.என்.ஏ விரல்ரேகைத் தொழில்நுட்பத்தை உருவாக்கியவர்:',
+                options: [
+                    { en: 'Alec Jeffreys', ta: 'அலெக் ஜெஃப்ரீஸ்' },
+                    { en: 'Gregor Mendel', ta: 'கிரிகர் மெண்டல்' },
+                    { en: 'Norman Borlaug', ta: 'நார்மன் போர்லாக்' },
+                    { en: 'M.S. Swaminathan', ta: 'எம்.எஸ். சுவாமிநாதன்' }
+                ],
+                ansIndex: 0,
+                ans_en: 'Alec Jeffreys',
+                ans_ta: 'அலெக் ஜெஃப்ரீஸ்'
+            },
+            {
+                id: 'b21-1', unit: 21, subject: 'biology', type: 'mcq',
+                q_en: 'World No Tobacco Day is observed on:',
+                q_ta: 'உலகப் புகையிலை எதிர்ப்பு தினம்:',
+                options: [
+                    { en: 'May 31', ta: 'மே 31' },
+                    { en: 'June 6', ta: 'ஜூன் 6' },
+                    { en: 'April 22', ta: 'ஏப்ரல் 22' },
+                    { en: 'October 2', ta: 'அக்டோபர் 2' }
+                ],
+                ansIndex: 0,
+                ans_en: 'May 31',
+                ans_ta: 'மே 31'
+            },
+            {
+                id: 'b22-1', unit: 22, subject: 'biology', type: 'short',
+                q_en: 'What is Chipko movement?',
+                q_ta: 'சிப்கோ இயக்கம் என்றால் என்ன?',
+                ans_en: 'The Chipko movement was a non-violent agitation in 1973 aimed at the protection and conservation of trees in the Chamoli district of Uttarakhand.',
+                ans_ta: 'சிப்கோ இயக்கம் என்பது 1973-ல் உத்தரகாண்ட் மாநிலத்தின் சமோலி மாவட்டத்தில் மரங்களைப் பாதுகாப்பதற்காகவும், காடுகளை அழிப்பதைத் தடுக்கவும் தொடங்கப்பட்ட அகிம்சைப் போராட்டமாகும்.'
+            }
+        ];
+
+        /* =====================================================================
+           3. STATE MANAGEMENT
+        ===================================================================== */
+        let state = {
+            mode: 'study',        // 'study' | 'quiz' | 'search'
+            lang: 'both',         // 'both' | 'en' | 'ta'
+            subject: 'all',       // 'all' | 'physics' | 'chemistry' | 'biology'
+            unit: 'all',          // 'all' or unit number 1-23
+            type: 'all',          // 'all' | 'mcq' | 'fill' | 'tf' | 'short'
+            showOnlyBookmarks: false,
+            showAllAnswers: false,
+            openAnswers: new Set(),
+            bookmarks: new Set(JSON.parse(localStorage.getItem('sngani_10sci_bookmarks') || '[]')),
+            // Quiz State
+            quiz: {
+                active: false,
+                questions: [],
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                selectedIndex: null,
+                wrongQuestions: [],
+                finished: false
+            }
+        };
+
+        /* =====================================================================
+           4. INITIALIZATION & THEME
+        ===================================================================== */
+        function initApp() {
+            // Load saved theme
+            if (localStorage.getItem('sngani_theme') === 'dark' || (!('sngani_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+
+            populateUnitDropdown();
+            updateBookmarkCount();
+            updateUIButtons();
+            renderContent();
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('sngani_theme', isDark ? 'dark' : 'light');
+        }
+
+        function populateUnitDropdown() {
+            const select = document.getElementById('unitSelect');
+            const currentVal = state.unit;
+            select.innerHTML = `<option value="all">All Units / அனைத்து அலகுகளும்</option>`;
+            
+            unitsList
+                .filter(u => state.subject === 'all' || u.subject === state.subject)
+                .forEach(u => {
+                    const opt = document.createElement('option');
+                    opt.value = u.id;
+                    opt.textContent = `Unit ${u.id}: ${u.en} / ${u.ta}`;
+                    select.appendChild(opt);
+                });
+
+            if ([...select.options].some(o => o.value == currentVal)) {
+                select.value = currentVal;
+            } else {
+                state.unit = 'all';
+                select.value = 'all';
+            }
+        }
+
+        /* =====================================================================
+           5. CONTROLS & FILTERING
+        ===================================================================== */
+        function setLanguage(lang) {
+            state.lang = lang;
+            updateUIButtons();
+            if (state.mode === 'quiz' && state.quiz.active) {
+                renderQuiz();
+            } else {
+                renderContent();
+            }
+        }
+
+        function setMode(mode) {
+            state.mode = mode;
+            document.getElementById('studyControls').classList.toggle('hidden', mode !== 'study');
+            document.getElementById('searchSection').classList.toggle('hidden', mode !== 'search');
+            document.getElementById('filterSection').classList.toggle('hidden', mode === 'search');
+            document.getElementById('studyContainer').classList.toggle('hidden', mode === 'quiz');
+            document.getElementById('quizContainer').classList.toggle('hidden', mode !== 'quiz');
+
+            updateUIButtons();
+            if (mode === 'quiz') {
+                startQuiz();
+            } else {
+                renderContent();
+            }
+        }
+
+        function setSubject(subj) {
+            state.subject = subj;
+            state.unit = 'all';
+            populateUnitDropdown();
+            updateUIButtons();
+            if (state.mode === 'quiz') startQuiz();
+            else renderContent();
+        }
+
+        function setUnit(unitVal) {
+            state.unit = unitVal;
+            if (state.mode === 'quiz') startQuiz();
+            else renderContent();
+        }
+
+        function setType(typeVal) {
+            state.type = typeVal;
+            renderContent();
+        }
+
+        function toggleBookmarkFilter() {
+            state.showOnlyBookmarks = !state.showOnlyBookmarks;
+            updateUIButtons();
+            if (state.mode === 'quiz') startQuiz();
+            else renderContent();
+        }
+
+        function toggleBookmark(id) {
+            if (state.bookmarks.has(id)) {
+                state.bookmarks.delete(id);
+            } else {
+                state.bookmarks.add(id);
+            }
+            localStorage.setItem('sngani_10sci_bookmarks', JSON.stringify([...state.bookmarks]));
+            updateBookmarkCount();
+            renderContent();
+        }
+
+        function updateBookmarkCount() {
+            document.getElementById('bookmarkCount').textContent = state.bookmarks.size;
+        }
+
+        function toggleSingleAnswer(id) {
+            if (state.openAnswers.has(id)) {
+                state.openAnswers.delete(id);
+            } else {
+                state.openAnswers.add(id);
+            }
+            renderContent();
+        }
+
+        function toggleAllAnswers() {
+            state.showAllAnswers = !state.showAllAnswers;
+            document.getElementById('showAllBtn').textContent = state.showAllAnswers ? 'Hide All Answers' : 'Show All Answers';
+            renderContent();
+        }
+
+        function getFilteredQuestions(onlyMCQ = false) {
+            const searchTerm = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+            return scienceData.filter(item => {
+                if (onlyMCQ && item.type !== 'mcq') return false;
+                if (state.mode !== 'search') {
+                    if (state.subject !== 'all' && item.subject !== state.subject) return false;
+                    if (state.unit !== 'all' && item.unit !== Number(state.unit)) return false;
+                    if (state.mode === 'study' && state.type !== 'all' && item.type !== state.type) return false;
+                    if (state.showOnlyBookmarks && !state.bookmarks.has(item.id)) return false;
+                } else if (searchTerm) {
+                    const haystack = `${item.q_en} ${item.q_ta} ${item.ans_en} ${item.ans_ta}`.toLowerCase();
+                    return haystack.includes(searchTerm);
+                }
+                return true;
+            });
+        }
+
+        function updateUIButtons() {
+            // Language buttons
+            ['both', 'en', 'ta'].forEach(l => {
+                const btn = document.getElementById(`lang-${l}`);
+                if (state.lang === l) {
+                    btn.className = 'lang-btn px-2.5 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all';
+                }
+            });
+
+            // Mode Tabs
+            ['study', 'quiz', 'search'].forEach(m => {
+                const tab = document.getElementById(`tab-${m}`);
+                if (state.mode === m) {
+                    tab.className = 'mode-tab whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all';
+                } else {
+                    tab.className = 'mode-tab whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all';
+                }
+            });
+
+            // Subject Pills
+            ['all', 'physics', 'chemistry', 'biology'].forEach(s => {
+                const pill = document.getElementById(`subj-${s}`);
+                if (state.subject === s) {
+                    pill.className = 'subj-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition-all';
+                } else {
+                    pill.className = 'subj-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all';
+                }
+            });
+
+            // Bookmark filter pill
+            const bmBtn = document.getElementById('bookmarkFilterBtn');
+            if (state.showOnlyBookmarks) {
+                bmBtn.className = 'ml-auto px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-amber-500 bg-amber-500 text-white shadow-sm transition-all flex items-center gap-1.5';
+            } else {
+                bmBtn.className = 'ml-auto px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-all flex items-center gap-1.5';
+            }
+        }
+
+        /* =====================================================================
+           6. RENDER STUDY GUIDE & SEARCH RESULTS
+        ===================================================================== */
+        function formatBilingual(en, ta, className = '') {
+            if (state.lang === 'en') return `<p class="${className}">${en}</p>`;
+            if (state.lang === 'ta') return `<p class="${className}">${ta}</p>`;
+            return `<p class="${className}">${en}</p><p class="${className} text-indigo-900/80 dark:text-indigo-200/90 mt-1">${ta}</p>`;
+        }
+
+        function getTypeBadge(type) {
+            const map = {
+                mcq: { label: 'MCQ', color: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
+                fill: { label: 'Fill in the Blanks', color: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300' },
+                tf: { label: 'True / False', color: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' },
+                short: { label: 'Short / 2-Mark', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' }
+            };
+            const t = map[type] || map.short;
+            return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide ${t.color}">${t.label}</span>`;
+        }
+
+        function renderContent() {
+            const container = document.getElementById('studyContainer');
+            const items = getFilteredQuestions(false);
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <p class="text-3xl mb-2">📚</p>
+                        <h3 class="text-lg font-bold">No questions found</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try changing your unit, subject, or search filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map((item, idx) => {
+                const isOpen = state.showAllAnswers || state.openAnswers.has(item.id);
+                const isBookmarked = state.bookmarks.has(item.id);
+                const unitInfo = unitsList.find(u => u.id === item.unit);
+
+                let optionsHtml = '';
+                if (item.type === 'mcq' && item.options) {
+                    optionsHtml = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+                            ${item.options.map((opt, oIdx) => {
+                                const letter = String.fromCharCode(65 + oIdx);
+                                const isCorrectHighlight = isOpen && oIdx === item.ansIndex;
+                                return `
+                                    <div class="p-2.5 rounded-xl border text-sm transition-colors ${isCorrectHighlight ? 'bg-emerald-50 border-emerald-400 text-emerald-800 dark:bg-emerald-900/30 dark:border-emerald-600 dark:text-emerald-200 font-semibold' : 'bg-slate-50 border-slate-200 dark:bg-slate-800/60 dark:border-slate-700'}">
+                                        <span class="font-bold mr-1.5">${letter}.</span>
+                                        ${state.lang === 'en' ? opt.en : state.lang === 'ta' ? opt.ta : `${opt.en} / ${opt.ta}`}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <article class="question-card bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-800 transition-shadow hover:shadow-md">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">#${idx + 1} • Unit ${item.unit} (${unitInfo ? unitInfo.en : ''})</span>
+                                ${getTypeBadge(item.type)}
+                            </div>
+                            <button onclick="toggleBookmark('${item.id}')" title="Save Bookmark" class="no-print text-xl leading-none p-1 rounded-lg transition-transform active:scale-90 ${isBookmarked ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}">
+                                ${isBookmarked ? '★' : '☆'}
+                            </button>
+                        </div>
+
+                        <div class="text-base sm:text-lg font-semibold leading-snug">
+                            ${formatBilingual(item.q_en, item.q_ta)}
+                        </div>
+
+                        ${optionsHtml}
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-3">
+                            <button onclick="toggleSingleAnswer('${item.id}')" class="no-print self-start px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${isOpen ? 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-900/40 dark:text-indigo-300'}">
+                                ${isOpen ? 'Hide Answer' : 'Show Answer'}
+                            </button>
+
+                            <div class="${isOpen ? 'block' : 'hidden'} print-only-answer p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-sm">
+                                <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">Answer / விடை</span>
+                                ${formatBilingual(item.ans_en, item.ans_ta, 'font-medium text-emerald-950 dark:text-emerald-100')}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* =====================================================================
+           7. INTERACTIVE QUIZ ENGINE
+        ===================================================================== */
+        function startQuiz(customQuestions = null) {
+            const mcqs = customQuestions || getFilteredQuestions(true);
+            state.quiz = {
+                active: true,
+                questions: mcqs,
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                selectedIndex: null,
+                wrongQuestions: [],
+                finished: false
+            };
+            renderQuiz();
+        }
+
+        function answerQuizOption(optionIdx) {
+            if (state.quiz.answered) return;
+            const currentQ = state.quiz.questions[state.quiz.currentIndex];
+            state.quiz.answered = true;
+            state.quiz.selectedIndex = optionIdx;
+
+            if (optionIdx === currentQ.ansIndex) {
+                state.quiz.score++;
+            } else {
+                state.quiz.wrongQuestions.push(currentQ);
+            }
+            renderQuiz();
+        }
+
+        function nextQuizQuestion() {
+            if (state.quiz.currentIndex + 1 < state.quiz.questions.length) {
+                state.quiz.currentIndex++;
+                state.quiz.answered = false;
+                state.quiz.selectedIndex = null;
+            } else {
+                state.quiz.finished = true;
+            }
+            renderQuiz();
+        }
+
+        function retryWrongAnswers() {
+            if (state.quiz.wrongQuestions.length > 0) {
+                startQuiz([...state.quiz.wrongQuestions]);
+            }
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            const qState = state.quiz;
+
+            if (qState.questions.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <p class="text-3xl mb-2">🎯</p>
+                        <h3 class="text-lg font-bold">No MCQ questions available for this filter</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Select "All Units" or a different subject to start the quiz.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (qState.finished) {
+                const total = qState.questions.length;
+                const percent = Math.round((qState.score / total) * 100);
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 text-center shadow-sm border border-slate-200 dark:border-slate-800 max-w-xl mx-auto">
+                        <div class="text-5xl mb-3">${percent >= 80 ? '🏆' : percent >= 50 ? '👍' : '💪'}</div>
+                        <h2 class="text-2xl font-extrabold mb-1">Quiz Completed!</h2>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">You scored <strong class="text-indigo-600 dark:text-indigo-400 text-lg">${qState.score} / ${total}</strong> (${percent}%)</p>
+                        
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-3 mb-8 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-indigo-500 to-teal-500 transition-all duration-500" style="width: ${percent}%"></div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-3">
+                            ${qState.wrongQuestions.length > 0 ? `
+                                <button onclick="retryWrongAnswers()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors">
+                                    Retry Wrong Answers (${qState.wrongQuestions.length})
+                                </button>
+                            ` : ''}
+                            <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                                Restart Quiz
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentQ = qState.questions[qState.currentIndex];
+            const progress = ((qState.currentIndex + (qState.answered ? 1 : 0)) / qState.questions.length) * 100;
+
+            container.innerHTML = `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200 dark:border-slate-800 max-w-3xl mx-auto">
+                    <!-- Quiz Header & Score -->
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-3">
+                        <span class="text-slate-500 dark:text-slate-400">Question ${qState.currentIndex + 1} of ${qState.questions.length}</span>
+                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">Score: ${qState.score}</span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2.5 mb-6 overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-indigo-500 to-teal-500 transition-all duration-300" style="width: ${progress}%"></div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="text-lg sm:text-xl font-bold mb-5 leading-snug">
+                        ${formatBilingual(currentQ.q_en, currentQ.q_ta)}
+                    </div>
+
+                    <!-- Options -->
+                    <div class="grid grid-cols-1 gap-3">
+                        ${currentQ.options.map((opt, idx) => {
+                            let btnClass = 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500';
+                            if (qState.answered) {
+                                if (idx === currentQ.ansIndex) {
+                                    btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-900 dark:bg-emerald-900/40 dark:border-emerald-500 dark:text-emerald-100 font-bold';
+                                } else if (idx === qState.selectedIndex) {
+                                    btnClass = 'bg-rose-50 border-rose-500 text-rose-900 dark:bg-rose-900/40 dark:border-rose-500 dark:text-rose-100 font-bold';
+                                } else {
+                                    btnClass = 'opacity-60 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+                                }
+                            }
+                            return `
+                                <button onclick="answerQuizOption(${idx})" ${qState.answered ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3 ${btnClass}">
+                                    <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-extrabold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600">${String.fromCharCode(65 + idx)}</span>
+                                    <div class="text-sm sm:text-base">
+                                        ${formatBilingual(opt.en, opt.ta)}
+                                    </div>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Next Button -->
+                    ${qState.answered ? `
+                        <div class="mt-6 flex justify-end">
+                            <button onclick="nextQuizQuestion()" class="px-6 py-3 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                                ${qState.currentIndex + 1 === qState.questions.length ? 'View Results →' : 'Next Question →'}
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
